@@ -1,6 +1,6 @@
 export script_name = "Timing Assistant"
 export script_description = "A second brain for timers."
-export script_version = "2.0.2"
+export script_version = "2.0.3"
 export script_author = "PhosCity"
 export script_namespace = "phos.TimingAssistant"
 
@@ -195,6 +195,13 @@ timeStart = (sub, sel, opt) ->
         -- Determine if start time of current line is already snapped to keyframe and exit if it is
         if isKeyframe(startTime)
             debugMsg opt, "Line start was already snapped to keyframe"
+
+            -- However, we should still set the time, if the audio selection has uncommitted changes
+            if line.start_time != startTime
+                debugMsg opt, "Line start set from audio selection"
+                line.start_time = startTime
+                sub[i] = line
+
             return
 
         -- Determine the previous non-commented line.
@@ -250,6 +257,13 @@ timeEnd = (sub, sel, opt) ->
         -- Determine if end time of current line is already snapped to keyframe and exit if it is
         if isKeyframe(endTime)
             debugMsg opt, "Line end was already snapped to keyframe"
+
+            -- However, we should still set the time, if the audio selection has uncommitted changes
+            if line.end_time != endTime
+                debugMsg opt, "Line end set from audio selection"
+                line.end_time = endTime
+                sub[i] = line
+
             return
 
         -- Find the previous and next keyframe for end time
